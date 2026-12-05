@@ -1,0 +1,88 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Informe DATA / FLOW</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: una columna de lectura; ficha del estudio arriba, páginas del informe abajo como documento continuo. Colores del carrusel del proyecto. */
+:root{
+  --bg:#F5F1E7; --surface:#FFFFFF; --ink:#102F2A; --muted:#4E6560; --accent:#167C68; --line:#D6D9CE; --chip:#D6EF72;
+  --display:"Literata",Georgia,"Times New Roman",serif;
+  --body:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F2420; --surface:#16302B; --ink:#EEF0E8; --muted:#A9BDB6; --accent:#5CC7AE; --line:#2B4741; --chip:#D6EF72; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F2420; --surface:#16302B; --ink:#EEF0E8; --muted:#A9BDB6; --accent:#5CC7AE; --line:#2B4741; --chip:#D6EF72; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 56px;display:grid;gap:28px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.brand::before{content:"";width:28px;height:5px;background:var(--accent);border-radius:2px}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(28px,5.5vw,42px);line-height:1.12;margin:0;text-wrap:balance}
+.sub{color:var(--muted);margin:6px 0 0;max-width:62ch}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:0;padding:0}
+.facts div{border-top:2px solid var(--accent);padding-top:8px}
+.facts dt{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.facts dd{margin:2px 0 0;font-size:15px;font-variant-numeric:tabular-nums}
+.find{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;display:grid;gap:10px}
+.find h2{font-family:var(--display);font-size:20px;margin:0}
+.find p{margin:0;max-width:65ch}
+.chip{justify-self:start;background:var(--chip);color:#102F2A;font-weight:600;font-size:13px;padding:4px 12px;border-radius:999px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-block;background:var(--accent);color:var(--bg);text-decoration:none;font-weight:600;padding:10px 18px;border-radius:8px}
+.btn:focus-visible{outline:3px solid var(--chip);outline-offset:2px}
+.note{color:var(--muted);font-size:14px}
+.doc{display:grid;gap:16px}
+.doc h2{font-family:var(--display);font-size:22px;margin:0}
+.page{margin:0;background:#FFFFFF;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.page img{display:block;width:100%;height:auto}
+.page figcaption{font-size:12px;color:#4E6560;background:#FFFFFF;padding:6px 10px;border-top:1px solid #E3E6DD;font-variant-numeric:tabular-nums}
+footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:14px}
+</style>
+
+<div class="wrap">
+  <header style="display:grid;gap:12px">
+    <div class="brand">DATA / FLOW</div>
+    <h1>Letras y permanencia temprana en el Top 200 de Spotify Colombia</h1>
+    <p class="sub">Informe técnico del Proyecto 3 de Estadística Industrial, Universidad del Magdalena. Un modelo de lenguaje como instrumento de medición.</p>
+  </header>
+
+  <dl class="facts">
+    <div><dt>Muestra</dt><dd>60 canciones, 20 por año</dd></div>
+    <div><dt>Periodo</dt><dd>Ingresos 2023–2025</dd></div>
+    <div><dt>Fuente de listas</dt><dd>Top 200 semanal Spotify CO (Kworb)</dd></div>
+    <div><dt>Autores</dt><dd>M. Serrano, A. Beleño, C. Cadena</dd></div>
+  </dl>
+
+  <section class="find">
+    <span class="chip">Resultado exploratorio</span>
+    <h2>Lo que encontramos</h2>
+    <p>Entre las canciones con dato, se quedó cuatro semanas el 65,6 % de las explícitas y el 53,8 % de las no explícitas. Con tan pocas canciones, esa diferencia puede ser azar (OR 1,62; IC95 0,35–7,32). Lo que sí se asoció con permanecer fue entrar más arriba en la lista.</p>
+    <p><strong>Límite central:</strong> el estudio era pequeño y solo podía detectar diferencias muy grandes, así que no demuestra que el contenido no influya. La validación del instrumento frente a codificadores humanos está en curso.</p>
+  </section>
+
+  <div class="actions">
+    <a class="btn" href="Informe_tecnico_v1.4.pdf" target="_blank" rel="noopener">Abrir el PDF</a>
+    <span class="note">12 páginas · versión 1.4 · 25 de octubre de 2026</span>
+  </div>
+
+  <section class="doc" aria-label="Páginas del informe">
+    <h2>Informe completo</h2>
+    <figure class="page"><img src="paginas/p-01.png" alt="Página 1: título y resumen" loading="eager"><figcaption>Página 1 de 12</figcaption></figure>
+    <figure class="page"><img src="paginas/p-02.png" alt="Página 2: introducción y antecedentes" loading="lazy"><figcaption>Página 2 de 12</figcaption></figure>
+    <figure class="page"><img src="paginas/p-03.png" alt="Página 3: diseño muestral" loading="lazy"><figcaption>Página 3 de 12</figcaption></figure>
+    <figure class="page"><img src="paginas/p-04.png" alt="Página 4: fuentes e instrumentos" loading="lazy"><figcaption>Página 4 de 12</figcaption></figure>
+    <figure class="page"><img src="paginas/p-05.png" alt="Página 5: prompt de codificación" loading="lazy"><figcaption>Página 5 de 12</figcaption></figure>
+    <figure class="page"><img src="paginas/p-06.png" alt="Página 6: validación del instrumento" loading="lazy"><figcaption>Página 6 de 12</figcaption></figure>
+    <figure class="page"><img src="paginas/p-07.png" alt="Página 7: concordancia entre modelos" loading="lazy"><figcaption>Página 7 de 12</figcaption></figure>
+    <figure class="page"><img src="paginas/p-08.png" alt="Página 8: resultados descriptivos" loading="lazy"><figcaption>Página 8 de 12</figcaption></figure>
+    <figure class="page"><img src="paginas/p-09.png" alt="Página 9: asociaciones y modelos ajustados" loading="lazy"><figcaption>Página 9 de 12</figcaption></figure>
+    <figure class="page"><img src="paginas/p-10.png" alt="Página 10: poder y sensibilidad" loading="lazy"><figcaption>Página 10 de 12</figcaption></figure>
+    <figure class="page"><img src="paginas/p-11.png" alt="Página 11: discusión y uso de IA" loading="lazy"><figcaption>Página 11 de 12</figcaption></figure>
+    <figure class="page"><img src="paginas/p-12.png" alt="Página 12: referencias" loading="lazy"><figcaption>Página 12 de 12</figcaption></figure>
+  </section>
+
+  <footer>Proyecto académico de Estadística Industrial, Universidad del Magdalena, 2026-II. El informe no contiene letras de canciones; solo datos derivados.</footer>
+</div>
+
+</body></html>
